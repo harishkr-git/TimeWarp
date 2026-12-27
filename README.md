@@ -6,7 +6,7 @@
 
 > ### Leight weight, 🚫 Bloatware free. Just your time.
 >
-> - **No ads**, pop-ups or upsells.
+> - **Leight weight app made with Apple native Swift.
 > - **No bloatware:** about 1.4 MB, built only on Apple's own frameworks, with nothing extra bundled.
 > - **No tracking and no account:** the app contains no networking code, so your data stays on your Mac.
 
