@@ -4,7 +4,7 @@
 
 <p align="center"><b>A menu-bar calendar and world clock for macOS, with a neon streak.</b></p>
 
-> ### 🚫 No ads. No bloatware. Just your time.
+> ### Leight weight, 🚫 Bloatware free. Just your time.
 >
 > - **No ads**, pop-ups or upsells.
 > - **No bloatware:** about 1.4 MB, built only on Apple's own frameworks, with nothing extra bundled.
