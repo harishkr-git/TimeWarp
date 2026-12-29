@@ -17,6 +17,27 @@ Browse the month, add the countries you care about, and type a time in any of
 them to see what it is everywhere else. TimeWarp lives in your menu bar and stays
 out of the Dock.
 
+## ⌨️ Type a time, see it everywhere
+
+**"The call is at 9 am New York time. When is that for me?"**
+
+You don't need to open a website like World Time Buddy to find out. Click the
+TimeWarp icon in your menu bar, type `9 am` next to New York, and press Return.
+Every other time zone updates to match.
+
+<p align="center"><img src="docs/convert.png" width="760" alt="Typing 9 am in the United States row changes the United Kingdom to 2:00 PM, India to 7:30 PM and Japan to 11:00 PM"></p>
+
+- **Edit any row, not just your own.** Start from your time, your client's or your
+  teammate's, and the rest follow.
+- **Type it your way.** `3:30 pm`, `15:30`, `9a`, `1530` and `noon` all work.
+- **Plan for another day.** Click a date in the calendar to see the same time on that
+  day, with daylight saving time already worked out.
+- **Catch the awkward hours.** Each row shows its own date, marks a different day with
+  `+1d` or `−1d`, and has a sun or moon so you can see who would be asleep.
+- **Works offline.** Conversions happen on your Mac, with no page to load.
+
+When you're done, click **Reset to now** to go back to the live time.
+
 ## ✨ Highlights
 
 ### 🌈 A menu-bar icon that tells the time
@@ -35,11 +56,6 @@ minute, while a neon line fills up underneath. Your time zone sits just above it
 
 A sun, sunrise, sunset or moon marks every time zone, with a warm tint by day and
 indigo at night, so you know when it's a bad moment to call.
-
-### ⌨️ Type a time, see it everywhere
-
-Click a time and type `3:30 pm`, `15:30`, `9a` or `noon`. Every other time zone
-updates to match.
 
 ### 📅 A calendar with week numbers
 
