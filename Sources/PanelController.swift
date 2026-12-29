@@ -25,6 +25,8 @@ final class PanelController: NSObject, NSWindowDelegate {
     private let statusLabel = NSTextField(labelWithString: "")
     private let resetButton = NSButton(title: "Reset to now", target: nil, action: nil)
     private let loginCheckbox = NSButton(checkboxWithTitle: "Open at login", target: nil, action: nil)
+    let updates = UpdateChecker()
+    private lazy var updateButton = HoverButton(title: "Update available", target: self, action: #selector(openUpdatePage))
     /// "Live" green: deeper in light mode, where the system green is too pale for small text.
     private static let liveColor = NSColor(name: nil) { appearance in
         appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
@@ -215,9 +217,12 @@ final class PanelController: NSObject, NSWindowDelegate {
         quit.controlSize = .small
         quit.bezelStyle = .rounded
         let gear = HoverButton(symbol: "gearshape", label: "Settings", target: self, action: #selector(showSettings(_:)))
-        let footer = NSStackView(views: [loginCheckbox, gear, quit])
+        let footer = NSStackView(views: [loginCheckbox, updateButton, gear, quit])
         footer.distribution = .fill
         addFullWidth(footer, to: stack)
+
+        updates.onChange = { [weak self] in self?.showUpdateButton() }
+        showUpdateButton()
     }
 
     // MARK: - Countries
@@ -418,11 +423,73 @@ final class PanelController: NSObject, NSWindowDelegate {
             item.target = self
             menu.addItem(item)
         }
+        menu.addItem(.separator())
+        let check = NSMenuItem(title: checkingManually ? "Checking for Updates…" : "Check for Updates…",
+                               action: #selector(checkForUpdates), keyEquivalent: "")
+        check.isEnabled = !checkingManually
+        let daily = NSMenuItem(title: "Check for Updates Every Day", action: #selector(toggleDailyCheck), keyEquivalent: "")
+        daily.state = updates.checksDaily ? .on : .off
+        let releases = NSMenuItem(title: "View Releases on GitHub", action: #selector(openReleases), keyEquivalent: "")
+        for item in [check, daily, releases] {
+            item.target = self
+            menu.addItem(item)
+        }
         return menu
     }
 
     @objc private func showSettings(_ sender: NSButton) {
         settingsMenu().popUp(positioning: nil, at: NSPoint(x: 0, y: sender.bounds.height + 4), in: sender)
+    }
+
+    // MARK: - Updates
+
+    private var checkingManually = false
+
+    /// A quiet button in the footer, shown only while a newer release is known.
+    private func showUpdateButton() {
+        let tag = updates.availableTag
+        updateButton.isHidden = tag == nil
+        updateButton.toolTip = tag.map { "Open the TimeWarp \($0) release page on GitHub" }
+    }
+
+    @objc private func toggleDailyCheck() { updates.checksDaily.toggle() }
+    @objc private func openReleases() { open(UpdateChecker.releasesPage) }
+    @objc private func openUpdatePage() { open(updates.availableTag.map(UpdateChecker.page(forTag:)) ?? UpdateChecker.releasesPage) }
+
+    private func open(_ url: URL) {
+        hide()
+        NSWorkspace.shared.open(url)
+    }
+
+    @objc private func checkForUpdates() {
+        guard !checkingManually else { return }
+        checkingManually = true
+        updates.check { [weak self] result in
+            self?.checkingManually = false
+            self?.runWithAppInFront { self?.showCheckResult(result) }
+        }
+    }
+
+    private func showCheckResult(_ result: Result<String, Error>) {
+        let version = updates.current.map { "\($0)" } ?? "unknown"
+        let a = NSAlert()
+        switch result {
+        case .failure(let error):
+            a.alertStyle = .warning
+            a.messageText = "Couldn't check for updates"
+            a.informativeText = error.localizedDescription
+        case .success where updates.availableTag == nil:
+            a.messageText = "TimeWarp is up to date"
+            a.informativeText = "You have version \(version)."
+        case .success(let tag):
+            a.messageText = "TimeWarp \(AppVersion(tag)?.description ?? tag) is available"
+            a.informativeText = "You have version \(version). Download the new version from its release page on GitHub."
+            a.addButton(withTitle: "View Release")
+            a.addButton(withTitle: "Later")
+            if a.runModal() == .alertFirstButtonReturn { openUpdatePage() }
+            return
+        }
+        a.runModal()
     }
 
     // MARK: - Export / import

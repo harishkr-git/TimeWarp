@@ -146,5 +146,20 @@ check(throwsError("hello".data(using: .utf8)!), "garbage rejected")
 check(throwsError(#"{"app":"Other","version":1,"places":[{"country":"IN","zone":"Asia/Kolkata"}]}"#.data(using: .utf8)!), "other app rejected")
 check(throwsError(#"{"app":"TimeWarp","version":1,"places":[{"country":"XX","zone":"Nope/Nope"}]}"#.data(using: .utf8)!), "no valid places rejected")
 
+// Update checks
+for (a, b) in [("0.2.1", "v0.2.2"), ("0.2.9", "0.2.10"), ("0.9", "1.0.0"), ("1.0", "1.0.1")] {
+    check(AppVersion(a)! < AppVersion(b)! && !(AppVersion(b)! < AppVersion(a)!), "\(a) is older than \(b)")
+}
+check(AppVersion("v1.0") == AppVersion("1.0.0"), "missing parts count as zero")
+for bad in ["", "v", "1.", "1..2", "v1.0-beta", "1.0/../x", "-1.0"] { check(AppVersion(bad) == nil, "version \"\(bad)\" rejected") }
+check((try? UpdateChecker.tag(from: #"{"tag_name":"v0.3.0","name":"x"}"#.data(using: .utf8)!)) == "v0.3.0", "release tag read")
+check((try? UpdateChecker.tag(from: #"{"message":"Not Found"}"#.data(using: .utf8)!)) == nil, "missing tag rejected")
+check(UpdateChecker.page(forTag: "v0.3.0").absoluteString == "https://github.com/harishkr-git/timewarp/releases/tag/v0.3.0", "release page")
+let now = Date()
+check(UpdateChecker.isDue(next: nil, now: now), "first check is due")
+check(!UpdateChecker.isDue(next: now.addingTimeInterval(60), now: now), "not due yet")
+check(UpdateChecker.isDue(next: now.addingTimeInterval(-60), now: now), "due once the time has passed")
+check(UpdateChecker.isDue(next: now.addingTimeInterval(UpdateChecker.day * 3), now: now), "due after the clock moved back")
+
 print(failures == 0 ? "  ✓ all tests passed" : "  \(failures) test(s) FAILED")
 exit(failures == 0 ? 0 : 1)

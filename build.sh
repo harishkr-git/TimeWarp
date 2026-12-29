@@ -6,12 +6,12 @@ APP=build/TimeWarp.app
 rm -rf build && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 echo "▸ Unit tests"
-swiftc -swift-version 5 -O Sources/TimeLogic.swift Sources/WorldData.swift Tests/main.swift -o build/tests
+swiftc -swift-version 5 -O Sources/TimeLogic.swift Sources/WorldData.swift Sources/Updates.swift Tests/main.swift -o build/tests
 ./build/tests
 
 echo "▸ Compiling app"
 swiftc -swift-version 5 -O -target arm64-apple-macos13.0 \
-  Sources/TimeLogic.swift Sources/WorldData.swift Sources/DockIcon.swift Sources/Views.swift Sources/PanelController.swift Sources/main.swift \
+  Sources/TimeLogic.swift Sources/WorldData.swift Sources/Updates.swift Sources/DockIcon.swift Sources/Views.swift Sources/PanelController.swift Sources/main.swift \
   -o "$APP/Contents/MacOS/TimeWarp"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp /usr/share/zoneinfo/zone.tab "$APP/Contents/Resources/zone.tab"   # IANA country → time zone table

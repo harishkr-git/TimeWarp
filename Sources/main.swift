@@ -32,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
             self?.refreshIcon()
             self?.panel.tick()
+            self?.panel.updates.checkIfDue()
         }
 
         if !launchedAsLoginItem() {

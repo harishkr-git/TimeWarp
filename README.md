@@ -8,7 +8,8 @@
 >
 > - **Leight weight** app made with Apple native Swift.
 > - **No bloatware:** about 1.4 MB, built only on Apple's own frameworks, with nothing extra bundled.
-> - **No tracking and no account:** the app contains no networking code, so your data stays on your Mac.
+> - **No tracking and no account:** your data stays on your Mac. The app goes online only to ask GitHub for the
+>   latest version, when you check for updates or turn on the daily check (off by default).
 
 <p align="center"><img src="docs/screenshot.png" width="760" alt="The TimeWarp popup in dark and light mode, showing the calendar with week numbers, the live clock and three time zones"></p>
 
@@ -56,6 +57,7 @@ Colours are tuned separately for each, so everything stays easy to read.
 - Choose the first day of the week.
 - Export and import your settings.
 - Optionally open at login.
+- Check for updates from Settings, or automatically every day.
 
 ## Download
 
@@ -93,10 +95,11 @@ result.
 | `Sources/Views.swift` | Calendar grid, time zone rows and country picker. |
 | `Sources/WorldData.swift` | Country / zone model loaded from `zone.tab`. |
 | `Sources/TimeLogic.swift` | Time parsing and conversion math. |
+| `Sources/Updates.swift` | Checks GitHub for a newer release. |
 | `Sources/DockIcon.swift` | Icon rendering. |
 | `Resources/Info.plist` | Bundle metadata. |
-| `Tests/main.swift` | Unit tests for the time and world-data logic. |
+| `Tests/main.swift` | Unit tests for the time, world-data and update logic. |
 
 ## License
 
-No license is specified yet; all rights reserved by the author unless stated otherwise.
+TimeWarp is released under the [MIT License](LICENSE).
